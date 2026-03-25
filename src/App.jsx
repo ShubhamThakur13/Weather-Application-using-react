@@ -6,6 +6,7 @@ const App = () => {
   const [CityName, setCityName] = useState(null)
   const [coordinates, setcoordinates] = useState(null)
   const [isdataget, setisdataget] = useState(false)
+  const [Loding, setLoding] = useState(false)
 
     let getcoordinates = async(city) =>{
     try{
@@ -22,6 +23,9 @@ const App = () => {
   let getweather = async() =>{
     let response = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${coordinates.latitude}&longitude=${coordinates.longitude}&current=temperature_2m`);
     setisdataget (response.data.current.temperature_2m);  
+    console.log(response.data.current.temperature_2m);
+    
+    setLoding(false)
   }
 
 useEffect(() => {
@@ -43,9 +47,12 @@ useEffect(() => {
       <input type="text" 
       onChange={(e)=>setCityName(e.target.value)
       }/>
-      <button onClick={handletemperature}>Temperature</button>
+      <button onClick={() => {
+        handletemperature()
+        setLoding(true)
+      }}>Temperature</button>
       <br />
-        {isdataget && <h1>Temperature is {isdataget}</h1>}
+ {isdataget && <h1>Temperature is {isdataget}</h1> || Loding && <h1>Loding...</h1>}
     </div>
   )
 }
